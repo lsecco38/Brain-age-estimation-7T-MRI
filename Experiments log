@@ -1,0 +1,23 @@
+EXPERIMENTS 0x: sag T1 model (Wood 2024)
+------ Experiment 00 ------
+Dataset: 4 volumetric T1 files from IXI dataset 
+Model: sag_T1 model, minimal preprocessing
+Results: MAE = 8.92 y (vs paper = 7.86)
+Notes: less accurate than paper, could be because of not many samples, domain shift between trained sagittal T1 and test volumetric T1
+To do: 
+- try larger dataset
+- apply advanced pre-processing on volumetric T1
+
+EXPERIMENTS 1x: vol T1 model (Wood 2022)
+------ Experiment 11 ------
+Dataset: 5 volumetric T1 file from AHEAD dataset (already masked)
+Model: --sequence t1 --skip_skull_strip (volumetric T1w), no ensemble
+Results: MAE 5.66 y, works very good for patients around 22 yo
+Notes: takes a long time (what is the problem?)
+
+------ Experiment 12 ------
+Dataset: 5 voumetric T1 files from AHEAD dataset (already masked)
+Model: --sequence t1 --skip_skull_strip (volumetric T1w), --ensemble
+Results: 10.76 y
+Notes: somewhow performs worse than without ensemble, maybe check how weights and 
+checkpoints are loaded??
