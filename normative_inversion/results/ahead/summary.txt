@@ -1,0 +1,23 @@
+Brain age by normative inversion: /net/beegfs/groups/iqbrain/P098535/repos/brainage/data_all.csv
+controls used for training: 74 (age 19.0-80.0); applied to: 7; dropped for missing values: 0
+features (7): Cortical_GM, Subcortical_GM, Cerebral_WM, CSF, Putamen, Thalamus, Ventricles
+ICV adjustment: none; log: True; spline df: 3; folds: 5; bootstrap: 0; seed: 2026
+
+Out-of-fold performance on the controls
+method                        MAE   RMSE      r  slope  corr(gap,age)  mean gap
+normative inversion         13.73  17.96   0.68   0.83          -0.19      3.84
+ridge                       11.67  14.83   0.66   0.51          -0.65      0.56
+ridge + bias correction     14.60  20.56   0.70   1.03           0.03      0.27
+
+Mean gap (predicted - true) per age bin
+age            n       normative inversion                     ridge   ridge + bias correction
+19-30         22                      7.17                     11.80                     -1.94
+30-45         11                      4.00                      4.39                     -1.97
+45-60         16                     10.20                     -0.15                      5.01
+60-80         25                     -3.24                    -10.55                      0.16
+
+95% interval coverage (controls): highest-density interval 85%, estimate +/- 1.96 SE 81%; two-peaked likelihoods 4%; median interval width 43.9 y
+
+Notes: controls' estimates are out-of-fold. 'ridge + bias correction' fits pred = a*age + b on training
+leave-one-out predictions and inverts it; it uses no test ages. A slope near 1 and corr(gap, age) near 0 mean
+little regression to the mean. With n of about 100 and many ROIs, check normative_curves.svg for poor fits.
