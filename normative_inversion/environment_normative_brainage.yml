@@ -1,0 +1,5 @@
+name: ''
+channels:
+  - defaults
+dependencies: []
+prefix: /home/P104965/miniconda3/envs/
