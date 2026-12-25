@@ -37,8 +37,8 @@ Input MRI scans must be provided in NIfTI format (`.nii` or `.nii.gz`).
 
 | Model | Argument | Expected input |
 |---|---|---|
-| Volumetric T1 (Wood et al., 2022) | `t1` | Skull-stripped and registered T1-weighted MRI |
-| Sagittal T1 (Wood et al., 2024) | `sag_T1` | Minimally preprocessed full-head sagittal T1-weighted MRI |
+| Volumetric T1 (Wood et al., 2022) | `t1` | Skull-stripped and registered volumetric T1-weighted MRI |
+| Sagittal T1 (Wood et al., 2024) | `sag_T1` | Full-head sagittal T1-weighted MRI |
 | Axial T2 (Wood et al., 2022) | `t2` | Full-head or skull-stripped T2-weighted MRI, depending on the selected model |
 
 ## Usage
