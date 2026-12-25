@@ -70,7 +70,7 @@ python run_inference_unified.py \
 | `--gpu` | Enables GPU-based inference. |
 | `--return_metrics` | Calculates MAE and Pearson's correlation coefficient and generates a scatter plot. Requires the `Age` column. |
 | `--skull_strip` | Enables skull stripping using HD-BET. For volumetric T1, N4 correction and affine registration are also applied. |
-| `--skip_skull_strip` | Skips HD-BET while retaining N4 correction and affine registration for volumetric T1 images. |
+| `--skip_skull_strip` | Skips HD-BET while retaining N4 correction and affine registration for volumetric T1 images. To be used with already masked inputs. |
 | `--ensemble` | Loads the available volumetric T1 checkpoints and averages their predictions. |
 
 ## Preprocessing configurations
