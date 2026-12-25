@@ -100,7 +100,7 @@ python run_brain_age_filtered.py data.csv \
     --id-col Subject \
     --exclude-outliers \
     --outlier-z 1.96 \
-    --outlier-min-rois 1 \
+    --outlier-min-rois 2 \
     --folds 5 \
     --out results_filtered
 ```
