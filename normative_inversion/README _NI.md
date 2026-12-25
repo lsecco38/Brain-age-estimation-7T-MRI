@@ -65,26 +65,24 @@ training; they are estimated with a model fitted on all controls.
 | `--bootstrap 50` | Wider, better-calibrated intervals that include the uncertainty of the fitted curves. Slower. |
 | `--out folder` | Output folder. Default: `results/run_<table name>`. |
 
-### Outputs
 
-| File | Contents |
-|---|---|
-| `predictions.csv` | Per subject: brain age (`brain_age_ni`), gap, SE, posterior SD, 95% interval (`hdr95`, two pieces if the likelihood has two peaks), two-peak flag, and ridge predictions for comparison. Controls get out-of-fold estimates. |
-| `summary.txt` | MAE, RMSE, correlation, slope, correlation of gap with age, and mean gap per age bin, for normative inversion, ridge and ridge with linear bias correction. Also interval coverage. |
-| `pred_vs_true.svg` | Predicted against true age for the three methods, with regression lines. |
-| `normative_curves.svg` | Each feature against age with the fitted mean curve and 95% band. Check these for poor fits. |
-| `df_selection.csv` | Only with `--df auto`: held-out likelihood per df. |
+## Method in short
 
-Read `summary.txt` first: a slope near 1 and a correlation of gap with age near 0 mean little regression to the mean.
+1. **Normative model, fitted on controls.** For each feature, a natural cubic spline in age for the mean, and a noise SD
+   that changes linearly with age. The correlation between features is estimated from the residuals and shrunk towards
+   independence (Ledoit–Wolf).
+2. **Inversion.** For a new subject, the log-likelihood of their features is computed on an age grid (0.1-year steps,
+   10 years beyond the training range). The brain age is the age with the highest likelihood. The SE comes from the
+   curvature of the likelihood at that peak. The posterior under a flat prior gives the SD and the 95% interval.
+3. **Why it avoids regression to the mean.** A regression model returns the average age of controls with similar
+   features, which is pulled towards the mean age of the training set. Inversion does not use the training age
+   distribution, so where features carry little age information the interval widens instead of the estimate drifting
+   to the mean.
+
+Related methods: classical calibration (inverse regression), the Klemera–Doubal biological age method, and transition
+analysis in skeletal age estimation.
 
 ## Outlier exclusion
-
-An initial normative model is fitted to all eligible control subjects 
-to estimate age-dependent mean curves and residual variability 
-for each anatomical feature.
-
-Subjects are evaluated based on their standardised residuals 
-relative to the fitted normative distributions.
 
 Outlier exclusion can be enabled using the following arguments:
 
@@ -107,10 +105,7 @@ python run_brain_age_filtered.py data.csv \
     --out results_filtered
 ```
 
-Following outlier exclusion, the retained subset is fixed and used 
-for cross-validation. Normative models are refitted independently 
-within each training fold, and brain age is estimated for the 
-corresponding held-out subjects.
+Following outlier exclusion, the retained subset is fixed and used for cross-validation. Normative models are refitted independently within each training fold, and brain age is estimated for the corresponding held-out subjects.
 
 A final normative model is fitted to the entire retained subset.
 
@@ -125,13 +120,14 @@ Results are saved in the specified output directory.
 | `excluded_subjects.csv` | List of excluded subjects, flagged ROIs and standardised residuals. |
 | `retained_subjects.csv` | List of retained subjects and their assigned cross-validation folds. |
 | `qc_final.csv` | Normative quality-control results, including subject retention status and ROI-specific residuals. |
-| `predictions.csv` | Brain-age estimates, brain-age gaps and prediction uncertainty. |
+| `predictions.csv` | Per subject: brain age (`brain_age_ni`), gap, SE, posterior SD, 95% interval (`hdr95`, two pieces if the likelihood has two peaks), two-peak flag, and ridge predictions for comparison. Controls get out-of-fold estimates. |
 | `pred_vs_true.svg` | Predicted versus chronological age scatter plots. |
 | `summary.txt` | Experimental settings and performance metrics, including MAE, RMSE, Pearson's correlation and regression slope. |
+| `df_selection.csv` | Only with `--df auto`: held-out likelihood per df. |
 
-The initial normative curves, excluded subjects and quality-control 
-files are generated when outlier exclusion is enabled.
+The initial normative curves, excluded subjects and quality-control files are generated when outlier exclusion is enabled.
 
+Read `summary.txt` first: a slope near 1 and a correlation of gap with age near 0 mean little regression to the mean.
 
 ## Other scripts
 
@@ -149,28 +145,6 @@ from normative_inversion import NormativeAgeInversion
 model = NormativeAgeInversion(df=3).fit(X_controls, age_controls)    # X: subjects x features
 brain_age, se = model.predict(X_new, return_std=True)
 ```
-
-## Tests
-
-```powershell
-python -m pytest -q tests
-```
-
-## Method in short
-
-1. **Normative model, fitted on controls.** For each feature, a natural cubic spline in age for the mean, and a noise SD
-   that changes linearly with age. The correlation between features is estimated from the residuals and shrunk towards
-   independence (Ledoit–Wolf).
-2. **Inversion.** For a new subject, the log-likelihood of their features is computed on an age grid (0.1-year steps,
-   10 years beyond the training range). The brain age is the age with the highest likelihood. The SE comes from the
-   curvature of the likelihood at that peak. The posterior under a flat prior gives the SD and the 95% interval.
-3. **Why it avoids regression to the mean.** A regression model returns the average age of controls with similar
-   features, which is pulled towards the mean age of the training set. Inversion does not use the training age
-   distribution, so where features carry little age information the interval widens instead of the estimate drifting
-   to the mean.
-
-Related methods: classical calibration (inverse regression), the Klemera–Doubal biological age method, and transition
-analysis in skeletal age estimation.
 
 ## Notes
 
