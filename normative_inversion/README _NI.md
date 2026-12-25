@@ -6,8 +6,7 @@ the MRI features given age in healthy controls, then, for each subject, finds th
 likely (maximum likelihood, flat prior on age). Each subject also gets an uncertainty: a standard error, a posterior
 standard deviation and a 95% interval.
 
-On 477 adults from one OpenBHB site (11 subcortical and global volumes), the slope of predicted against true age is
-0.93 for normative inversion against 0.74 for ridge regression, at a similar mean absolute error (6.7 vs 6.6 years).
+The `run_brain_age_filtered.py` script introduces an optional outlier exclusion procedure before model fitting and cross-validation.
 
 ## Setup
 
@@ -20,6 +19,9 @@ pip install -r requirements.txt
 ```
 
 On macOS or Linux, activate with `source .venv/bin/activate`. Run all commands below from this `brainage` folder.
+
+All required dependencies are specified in the dedicated Conda environment file provided in this directory.
+
 
 ## Run it on your own table
 
