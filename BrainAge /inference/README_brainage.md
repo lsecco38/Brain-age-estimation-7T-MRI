@@ -1,8 +1,6 @@
 ## Unified inference pipeline
 
-The original BrainAge inference pipeline was modified to support 
-different pre-trained models and preprocessing configurations 
-within a single inference script (`run_inference_unified.py`).
+The BrainAge repository, developed by the MIDI Consortium, provides pre-trained deep learning models for brain-age estimation from different MRI sequences. The original inference pipeline was modified to support different pre-trained models and preprocessing configurations within a single inference script (run_inference_unified.py).
 
 The main modifications include:
 
