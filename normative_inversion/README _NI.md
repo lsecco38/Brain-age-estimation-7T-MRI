@@ -51,7 +51,7 @@ python run_brain_age.py my_table.csv --age-col Age --id-col Subject --group-col 
 Only controls with a known age are used for training. Patients and subjects without an age are never used for
 training; they are estimated with a model fitted on all controls.
 
-### Options
+### Command-line arguments
 
 | Option | What it does |
 |---|---|
