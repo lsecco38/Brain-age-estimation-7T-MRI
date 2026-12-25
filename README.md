@@ -40,6 +40,6 @@ The pipeline includes:
 
 ## Getting Started
 
-Each approach is organised in a dedicated directory containing 
+Two dedicated directories are provided for the two approaches, containing 
 the corresponding scripts, environment specifications and README 
 with detailed instructions for setup and execution.
