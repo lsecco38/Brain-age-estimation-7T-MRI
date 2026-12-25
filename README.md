@@ -1,4 +1,4 @@
-# Brain Age Estimation from MRI
+# Brain Age Estimation from 7T MRI
 
 ## Project Overview
 
