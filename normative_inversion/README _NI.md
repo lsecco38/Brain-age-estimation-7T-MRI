@@ -20,7 +20,7 @@ pip install -r requirements.txt
 
 On macOS or Linux, activate with `source .venv/bin/activate`. Run all commands below from this `brainage` folder.
 
-All required dependencies are specified in the dedicated Conda environment file provided in this directory and can alternatively be directly installed by creating and activating the corresponding Conda environment before running the script.
+All required dependencies are specified in the dedicated Conda environment file provided in this directory and can alternatively be installed by creating and activating the corresponding environment before running the script.
 
 
 ## Run it on your own table
