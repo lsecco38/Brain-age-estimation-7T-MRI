@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-This project investigates brain-age estimation from MRI, with 
+This project investigates brain-age estimation from MRI scans, with 
 particular focus on model generalisation to 7T MRI data, image 
 preprocessing and age-dependent prediction bias.
 
