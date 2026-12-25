@@ -8,8 +8,6 @@ preprocessing and age-dependent prediction bias.
 
 Two different approaches to brain-age estimation are investigated.
 
-## Repository Structure
-
 ### Approach 1 – Pre-trained Deep Learning Models
 
 This approach investigates the generalisability of pre-trained 
