@@ -77,28 +77,61 @@ training; they are estimated with a model fitted on all controls.
 
 Read `summary.txt` first: a slope near 1 and a correlation of gap with age near 0 mean little regression to the mean.
 
-## Example with open data (OpenBHB)
+## Outlier exclusion
 
-[OpenBHB](https://huggingface.co/datasets/benoit-dufumier/openBHB) has CAT12 ROI volumes and age for about 4,000 healthy
-controls. Licence: CC BY-NC-SA 3.0, and by downloading you accept the strictest data use agreement of the included
-cohorts. Download the tables (about 20 MB):
+An initial normative model is fitted to all eligible control subjects 
+to estimate age-dependent mean curves and residual variability 
+for each anatomical feature.
 
-```powershell
-$B = "https://huggingface.co/datasets/benoit-dufumier/openBHB/resolve/main"; $D = "data/openbhb"; New-Item -ItemType Directory -Force $D | Out-Null; curl.exe -sfL -o "$D/participants.tsv" "$B/participants.tsv"; curl.exe -sfL -o "$D/qc.tsv" "$B/qc.tsv"; curl.exe -sfL -o "$D/train_cat12vbm_roi_features.csv" "$B/train/derivatives/cat12vbm_roi/cat12vbm_roi_features.csv"; curl.exe -sfL -o "$D/val_cat12vbm_roi_features.csv" "$B/val/derivatives/cat12vbm_roi/cat12vbm_roi_features.csv"
+Subjects are evaluated based on their standardised residuals 
+relative to the fitted normative distributions.
+
+Outlier exclusion can be enabled using the following arguments:
+
+| Argument | Description |
+|---|---|
+| `--exclude-outliers` | Enables outlier exclusion before cross-validation. |
+| `--outlier-z` | Absolute standardised residual threshold (default: 1.96, corresponding to the marginal 95% reference bands). |
+| `--outlier-min-rois` | Minimum number of ROIs exceeding the threshold for a subject to be excluded (default: 1). |
+
+Example:
+
+```bash
+python run_brain_age_filtered.py data.csv \
+    --age-col Age \
+    --id-col Subject \
+    --exclude-outliers \
+    --outlier-z 1.96 \
+    --outlier-min-rois 1 \
+    --folds 5 \
+    --out results_filtered
 ```
 
-Build an input table for the one adult site with a wide age range (site `5_36`, 477 subjects aged 20–79), then run:
+Following outlier exclusion, the retained subset is fixed and used 
+for cross-validation. Normative models are refitted independently 
+within each training fold, and brain age is estimated for the 
+corresponding held-out subjects.
 
-```powershell
-python prepare_openbhb.py --site 5_36 --out data/openbhb/openbhb_site5_36.csv
-```
+A final normative model is fitted to the entire retained subset.
 
-```powershell
-python run_brain_age.py data/openbhb/openbhb_site5_36.csv --age-col age --id-col participant_id --icv-col TIV --icv-adjust ratio --log --df auto --features "Hippocampus,Amygdala,Thalamus,Putamen,Caudate,Pallidum,Accumbens,LateralVentricles_CSF,GM_total,WM_total,CSF_total" --out results/openbhb_site5_36
-```
+## Outputs
 
-`python prepare_openbhb.py --list-sites` shows the number of adults and the age range per site. The pipeline has no
-correction for scanner or site differences yet, so use one site at a time.
+Results are saved in the specified output directory.
+
+| Output file | Description |
+|---|---|
+| `normative_curves_initial.svg` | Initial normative curves and 95% reference bands fitted before outlier exclusion. |
+| `normative_curves.svg` | Updated normative curves and reference bands fitted to the retained subjects. |
+| `excluded_subjects.csv` | List of excluded subjects, flagged ROIs and standardised residuals. |
+| `retained_subjects.csv` | List of retained subjects and their assigned cross-validation folds. |
+| `qc_final.csv` | Normative quality-control results, including subject retention status and ROI-specific residuals. |
+| `predictions.csv` | Brain-age estimates, brain-age gaps and prediction uncertainty. |
+| `pred_vs_true.svg` | Predicted versus chronological age scatter plots. |
+| `summary.txt` | Experimental settings and performance metrics, including MAE, RMSE, Pearson's correlation and regression slope. |
+
+The initial normative curves, excluded subjects and quality-control 
+files are generated when outlier exclusion is enabled.
+
 
 ## Other scripts
 
