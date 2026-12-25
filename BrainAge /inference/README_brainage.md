@@ -4,10 +4,17 @@ The original BrainAge inference pipeline was extended to support
 multiple pre-trained models and different preprocessing configurations 
 within a single inference script (`run_inference_unified.py`).
 
-The main modification consists of decoupling skull stripping from 
-N4 bias-field correction and affine registration, allowing greater 
-flexibility when handling MRI scans with different preprocessing 
-requirements.
+The main modifications include:
+
+- Decoupling skull stripping from N4 bias-field correction and 
+  affine registration, allowing greater flexibility in image preprocessing.
+- Integration of the pre-trained weights and architecture of the 
+  sagittal T1 model.
+- Implementation of model-specific inference pipelines for volumetric T1, 
+  sagittal T1 and T2 models.
+- Introduction of configurable preprocessing options according to 
+  model-specific input requirements and the preprocessing already 
+  applied to the input images.
 
 In particular, this implementation supports images that have already 
 been skull-stripped but still require spatial registration and 
