@@ -6,10 +6,7 @@ within a single inference script (`run_inference_unified.py`).
 
 The main modifications include:
 
-- Integration of the pre-trained weights and architecture of the 
-  sagittal T1 model.
-- Implementation of model-specific inference pipelines for volumetric T1, 
-  sagittal T1 and T2 models.
+- Implementation of model-specific inference pipelines for volumetric T1 and sagittal T1 model. For the latter, pre-trained weights and architecture were integrated.
 - Decoupling skull stripping from N4 bias-field correction and 
   affine registration, allowing greater flexibility in image preprocessing.
 - Introduction of configurable preprocessing options according to 
