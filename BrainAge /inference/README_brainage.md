@@ -1,7 +1,7 @@
 ## Unified inference pipeline
 
-The original BrainAge inference pipeline was extended to support 
-multiple pre-trained models and different preprocessing configurations 
+The original BrainAge inference pipeline was modified to support 
+different pre-trained models and preprocessing configurations 
 within a single inference script (`run_inference_unified.py`).
 
 The main modifications include:
